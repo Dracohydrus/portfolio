@@ -1,9 +1,9 @@
 @font-face{font-family:Schibsted;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#1d0b27);--ink:light-dark(#321541,#f6ecfa);--soft:light-dark(#694d77,#c9b3d4);--rule:light-dark(#d9cbe0,#4d3259);
-  --old:light-dark(#ffc52e,#40204f);--old-ink:light-dark(#321541,#f6ecfa);
-  --new:light-dark(#321541,#ffc52e);--new-ink:light-dark(#ffffff,#321541);
-  --track:light-dark(#e8386d,#f0447a);--band:light-dark(#f6effa,#2a1236);--link:light-dark(#a3124a,#ff9dbd)}
+  --bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1b2228,#eef2f4);--soft:light-dark(#53606b,#a9b6c0);--rule:light-dark(#d3dade,#36414a);
+  --old:light-dark(#e3e8eb,#222a31);--old-ink:light-dark(#1b2228,#eef2f4);
+  --new:light-dark(#1f2930,#0a0d10);--new-ink:light-dark(#ffffff,#eef2f4);
+  --track:light-dark(#1273c4,#4da6ee);--band:light-dark(#f3f5f6,#1b2127);--link:light-dark(#0b5ea6,#7dc0f7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -36,7 +36,12 @@ h1{font-size:clamp(42px,8vw,92px);line-height:.98;font-weight:850;letter-spacing
 .board span{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px);padding-block:clamp(11px,1.5vw,16px)}
 .board .from{color:var(--old-ink)}.board .to{color:var(--new-ink)}
 .board .from::after{content:"";flex:1 0 14px;height:5px;background:var(--track)}
-.board .to::before{content:"";flex:0 0 clamp(18px,6vw,84px);height:5px;background:radial-gradient(circle at calc(100% - 8px) 50%,var(--track) 8px,transparent 8.5px) no-repeat,linear-gradient(var(--track),var(--track)) 0 50%/calc(100% - 8px) 5px no-repeat;height:16px}
+.board .to::before{content:"";flex:0 0 clamp(18px,6vw,84px);height:16px;background:linear-gradient(var(--track),var(--track)) 100% 50%/18px 16px no-repeat,linear-gradient(var(--track),var(--track)) 0 50%/100% 5px no-repeat}
+/* Patch panel: each row is its own cable colour, ending in a plug */
+.board li:nth-child(5n+2){--track:light-dark(#d0561a,#f58a4e)}
+.board li:nth-child(5n+3){--track:light-dark(#2f8a45,#57c072)}
+.board li:nth-child(5n+4){--track:light-dark(#a48400,#e8c437)}
+.board li:nth-child(5n+5){--track:light-dark(#8a4bc0,#b988ea)}
 
 .job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,5vw,72px);padding-top:32px;margin-top:40px;border-top:5px solid var(--track)}
 .job header h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
@@ -64,4 +69,5 @@ dl{margin-top:20px}dt{font-weight:700;margin-top:18px}dd{color:var(--soft)}
 footer{background:var(--old);color:var(--old-ink);padding-block:48px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 footer p{margin-right:auto;font-weight:800;font-size:22px}footer a{color:inherit;padding-block:10px;font-weight:700}
+@media(max-width:480px){footer p{width:100%}}
 @media print{.bar nav,.bar button,.skip{display:none}}
