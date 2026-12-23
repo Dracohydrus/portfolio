@@ -32,9 +32,6 @@ export const repos = [
   { name: 'terraform-basic-examples', text: 'Starter Terraform examples' },
   { name: 'autohotkey-scripts', text: 'Keyboard shortcuts for Windows and Mac' },
   { name: 'python-webscrape', text: 'Selenium stock checker, built to learn scraping' },
-  { name: 'budget-tracking', text: 'Spending tracker, built to learn the MERN stack' },
-  { name: 'crypto-app', text: 'Reads market prices from a public exchange API' },
-  { name: 'simple-popup', text: 'A popup in plain JavaScript' },
 ];
 
 export const education = {

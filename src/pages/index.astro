@@ -70,12 +70,12 @@ const [work, projects] = [await load('work'), await load('projects')];
       <div>
         <h2>Public code</h2>
         <ul class="repos">{repos.map((r) => <li><a href={`https://github.com/Dracohydrus/${r.name}`}>{r.name}</a><p>{r.text}</p></li>)}</ul>
+        <h2 class="next">Education</h2>
+        <dl><dt>{education.school}</dt><dd>{education.detail}</dd></dl>
       </div>
       <div>
         <h2>Tools I work with</h2>
         <dl>{skills.map((s) => <><dt>{s.area}</dt><dd>{s.items}</dd></>)}</dl>
-        <h2 class="next">Education</h2>
-        <dl><dt>{education.school}</dt><dd>{education.detail}</dd></dl>
       </div>
     </div></section>
   </main>
