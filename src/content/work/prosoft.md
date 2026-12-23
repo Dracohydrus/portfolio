@@ -6,13 +6,13 @@ note: My first development job, at Progressive Software International.
 order: 2
 ---
 
-### Running the website
+### Modernizing a legacy system
 
-I was essentially the only developer on the company website, which shipped alongside its legacy software. I cleaned up the code and made it reusable.
+I was essentially the only developer on a web app that modernized parts of the company's legacy system and made them easier to use. I set up the foundation for it, including the layouts and reusable components, and it's still in use today.
 
 ### Messaging for drivers
 
-I helped build instant messaging into the website that reached drivers by SMS, so they could still be contacted when their internet connection was unreliable.
+I helped build instant messaging into the web app that reached drivers by SMS, so they could still be contacted when their internet connection was unreliable.
 
 ### Git and automated deployments
 
