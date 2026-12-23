@@ -1,0 +1,102 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { person, moves, ai, repos, skills, education } from '../data/site';
+
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const load = async (name: 'work' | 'projects') =>
+  Promise.all((await getCollection(name)).sort(byOrder).map(async (e: any) => ({ ...e.data, ...(await render(e)) })));
+const [work, projects] = [await load('work'), await load('projects')];
+---
+<Base title={`${person.name}, senior software engineer`} description={person.intro}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="name" href="#main">{person.name}</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a><a href="#ai">AI</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" type="button" hidden>Dark theme</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="top"><div class="wrap intro">
+      <h1>{person.headline}</h1>
+      <p>{person.intro}</p>
+    </div></div>
+    <div class="board"><div class="wrap">
+      <h2 class="sr">Changes I’ve helped make</h2>
+      <ul>
+        {moves.map((m) => (
+          <li><span class="from"><b class="sr">From </b>{m.from}</span><span class="to"><b class="sr"> to </b>{m.to}</span></li>
+        ))}
+      </ul>
+    </div></div>
+
+    <section class="part" id="work"><div class="wrap">
+      <h2>Work</h2>
+      {work.map((j) => (
+        <article class="job">
+          <header>
+            <h3>{j.company}</h3>
+            <p class="title">{j.title}</p>
+            <p>{j.dates}</p>
+            {j.note && <p class="note">{j.note}</p>}
+          </header>
+          <div class="prose"><j.Content /></div>
+        </article>
+      ))}
+    </div></section>
+
+    <section class="part ai" id="ai"><div class="wrap">
+      <h2>Making codebases ready for AI</h2>
+      <p class="lead">At Kira I’ve been learning how to take repositories with no AI setup and give them the context they need for reliable results and more automation. This is what I’ve been working on.</p>
+      <ul>{ai.map((a) => <li><h3>{a.title}</h3><p>{a.text}</p></li>)}</ul>
+    </div></section>
+
+    <section class="part" id="projects"><div class="wrap">
+      <h2>Personal projects</h2>
+      <ul class="projects">
+        {projects.map((p) => (
+          <li>
+            <div><h3>{p.title}</h3><p class="tech">{p.tech.join(', ')}</p></div>
+            <div><p.Content />{p.link && <a href={p.link}>{p.linkText}</a>}</div>
+          </li>
+        ))}
+      </ul>
+    </div></section>
+
+    <section class="part band"><div class="wrap two">
+      <div>
+        <h2>Public code</h2>
+        <ul class="repos">{repos.map((r) => <li><a href={`https://github.com/Dracohydrus/${r.name}`}>{r.name}</a><p>{r.text}</p></li>)}</ul>
+      </div>
+      <div>
+        <h2>Tools I work with</h2>
+        <dl>{skills.map((s) => <><dt>{s.area}</dt><dd>{s.items}</dd></>)}</dl>
+        <h2 class="next">Education</h2>
+        <dl><dt>{education.school}</dt><dd>{education.detail}</dd></dl>
+      </div>
+    </div></section>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <p>Get in touch</p>
+    {person.links.map((l) => <a href={l.url}>{l.label}</a>)}
+  </div></footer>
+  <script is:inline>
+    {
+      const root = document.documentElement, btn = document.getElementById('theme');
+      const night = matchMedia('(prefers-color-scheme: dark)');
+      const dark = () => (root.dataset.theme || (night.matches ? 'dark' : 'light')) === 'dark';
+      const label = () => { btn.textContent = dark() ? 'Light theme' : 'Dark theme'; };
+      btn.hidden = false;
+      label();
+      night.addEventListener('change', label);
+      btn.addEventListener('click', () => {
+        root.dataset.theme = dark() ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        label();
+      });
+    }
+  </script>
+</Base>
