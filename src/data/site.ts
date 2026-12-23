@@ -46,5 +46,6 @@ export const skills = [
   { area: 'Backend', items: 'Python, FastAPI, Django, SQLAlchemy, PostgreSQL, MySQL, GraphQL' },
   { area: 'Frontend', items: 'React, TypeScript, Apollo Client, Tailwind CSS' },
   { area: 'Infrastructure', items: 'AWS, Kubernetes, ECS, Docker, Terraform, GitHub Actions' },
+  { area: 'Operating systems', items: 'Linux, Windows with WSL, macOS' },
   { area: 'AI tooling', items: 'Claude, context design, skills, hooks, sub-agents' },
 ];
