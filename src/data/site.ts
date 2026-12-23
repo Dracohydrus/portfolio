@@ -28,11 +28,8 @@ export const ai = [
   { title: 'AI code review', text: 'Every pull request that’s ready for review, or labelled for it, gets an automatic security and code review. People still approve and merge.' },
 ];
 
-export const repos = [
-  { name: 'terraform-basic-examples', text: 'Starter Terraform examples' },
-  { name: 'autohotkey-scripts', text: 'Keyboard shortcuts for Windows and Mac' },
-  { name: 'python-webscrape', text: 'Selenium stock checker, built to learn scraping' },
-];
+// Public repos to feature. The section stays hidden while this list is empty.
+export const repos: { name: string; text: string }[] = [];
 
 export const education = {
   school: 'University of Windsor',
